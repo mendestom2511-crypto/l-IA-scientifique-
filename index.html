@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101820">
+  <title>LIA — Laboratoire scientifique</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <div class="brand"><div class="orb">L</div><div><h1>LIA</h1><p>LABORATOIRE D’INTELLIGENCE ARTIFICIELLE</p></div></div>
+    <span id="status" class="status">Vérification…</span>
+  </header>
+  <main>
+    <nav class="tabs">
+      <button class="tab active" data-tab="chat">Discussion</button>
+      <button class="tab" data-tab="notes">Carnet SDQ</button>
+      <button class="tab" data-tab="about">Système</button>
+    </nav>
+
+    <section id="chat" class="panel active">
+      <div class="intro">
+        <span class="eyebrow">ASSISTANTE SCIENTIFIQUE</span>
+        <h2>On examine les idées.<br><em>On vérifie les faits.</em></h2>
+        <p>Physique, espace-temps, mathématiques et ingénierie : LIA distingue les connaissances établies des hypothèses.</p>
+      </div>
+      <div id="messages" class="messages" aria-live="polite">
+        <div class="bubble assistant">Bonjour. Je suis LIA. Présente-moi une idée, une équation ou une difficulté de ton projet. Je t'aiderai à l'analyser sans confondre science établie et spéculation.</div>
+      </div>
+      <form id="chatForm" class="composer">
+        <textarea id="prompt" rows="2" placeholder="Pose une question à LIA…" required></textarea>
+        <button id="send" type="submit">Envoyer ↗</button>
+      </form>
+      <p class="hint">Les échanges récents sont conservés sur cet appareil. La réponse IA nécessite une connexion Internet.</p>
+    </section>
+
+    <section id="notes" class="panel">
+      <div class="section-head"><span class="eyebrow">MÉMOIRE LOCALE</span><h2>Carnet de recherche</h2><p>Ces notes restent dans le stockage de ce téléphone, dans ce navigateur.</p></div>
+      <input id="noteTitle" placeholder="Titre de la note">
+      <textarea id="noteBody" rows="7" placeholder="Hypothèse, calcul, question, observation…"></textarea>
+      <button id="saveNote">Enregistrer la note</button>
+      <div id="noteList" class="note-list"></div>
+    </section>
+
+    <section id="about" class="panel">
+      <div class="section-head"><span class="eyebrow">CONFIGURATION</span><h2>Un cerveau en ligne,<br>un carnet sur le téléphone.</h2></div>
+      <div class="card"><h3>Mode hybride</h3><p><b>Local :</b> interface installable, notes et historique conservés dans le navigateur.</p><p><b>En ligne :</b> les questions sont envoyées au modèle IA par un serveur sécurisé. La clé API reste sur le serveur, jamais dans l'application mobile.</p></div>
+      <div class="card"><h3>Rigueur scientifique</h3><p>LIA doit signaler les limites des connaissances actuelles. Le pistolet à portail et la SDQ restent des concepts spéculatifs : aucune technologie connue ne permet de fabriquer un portail macroscopique traversable.</p></div>
+      <div class="card"><h3>Confidentialité</h3><p>Évite d'inscrire des informations personnelles sensibles dans le carnet. Les messages envoyés au modèle en ligne quittent ton téléphone pour être traités par le service configuré.</p></div>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
